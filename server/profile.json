@@ -1,0 +1,39 @@
+{
+  "name": "Sujit Pangeni",
+  "location": "Butwal, Nepal",
+  "photo": "/photo.jpg",
+  "headline": "AI Engineer",
+  "focus": ["Speech AI", "Multilingual ASR", "TTS", "Continual Learning"],
+  "tools": ["PyTorch", "Hugging Face", "ASR / TTS", "Mamba"],
+  "email": "pSujit2022@gmail.com",
+  "github": "https://github.com/sujit293",
+  "linkedin": "https://www.linkedin.com/in/sujit-pangeni-a662a724a/",
+  "roles": ["machine-learning models", "AI for healthcare", "Nepali language tools", "speech & audio systems", "tech for my community"],
+  "aims": [
+    { "icon": "heart", "title": "AI that heals", "text": "I want to build reliable diagnostic tools, like fetal-brain ultrasound analysis, that help clinicians in places with too few specialists." },
+    { "icon": "speech", "title": "Give Nepali a voice in AI", "text": "Speech, text prediction and handwriting recognition for Nepali, so that millions of people can use technology in their own language." },
+    { "icon": "sprout", "title": "Grow communities", "text": "Use data and technology to support environmental and community work in Nepal, building with people rather than for them." },
+    { "icon": "bulb", "title": "Keep learning, keep sharing", "text": "I want to grow into a researcher who publishes openly, mentors younger students and helps the South Asian ML community grow." }
+  ],
+  "projects": [
+    { "id": 1, "cat": "health", "art": "brain", "tag": "Medical imaging", "title": "Fetal Brain Ultrasound", "text": "Deep-learning analysis of fetal brain ultrasound scans to support prenatal screening.", "stack": ["PyTorch", "CNNs", "OpenCV"] },
+    { "id": 2, "cat": "speech", "art": "wave", "tag": "Speech", "title": "Voice-to-Voice", "text": "A speech-to-speech pipeline: recognition, transformation and synthesis, end to end.", "stack": ["ASR", "TTS", "Transformers"] },
+    { "id": 3, "cat": "speech", "art": "bars", "tag": "Research", "title": "Audio Research", "text": "Experiments in audio feature extraction, classification and dataset building.", "stack": ["Librosa", "Spectrograms"] },
+    { "id": 4, "cat": "nlp", "art": "text", "tag": "NLP", "title": "Nepali Next-Word Prediction", "text": "A language model that suggests the next word for Nepali text input.", "stack": ["LSTM", "Tokenization"] },
+    { "id": 5, "cat": "nlp", "art": "ink", "tag": "Vision + NLP", "title": "Handwriting Conversion", "text": "Turns handwritten notes into editable digital text.", "stack": ["OCR", "CRNN"] },
+    { "id": 6, "cat": "nlp", "art": "faces", "tag": "NLP", "title": "Sentiment Analysis", "text": "Classifies the emotional tone of reviews and social text.", "stack": ["NLP", "scikit-learn"] },
+    { "id": 7, "cat": "health", "art": "drop", "tag": "Healthcare", "title": "Diabetes Prediction", "text": "A risk-prediction model built from clinical indicators.", "stack": ["Pandas", "XGBoost"] },
+    { "id": 8, "cat": "ml", "art": "play", "tag": "RecSys", "title": "Movie Recommendation", "text": "Collaborative and content-based filtering to suggest what to watch next.", "stack": ["Matrix factorization"] },
+    { "id": 9, "cat": "ml", "art": "chart", "tag": "Regression", "title": "Price Prediction", "text": "Regression models for predicting prices from tabular features.", "stack": ["scikit-learn", "Feature eng."] }
+  ],
+  "journey": [
+    { "icon": "🏔️", "title": "Roots in Butwal", "text": "Grew up in Butwal, Nepal, with the hills close by, and by problems that technology could help solve." },
+    { "icon": "🎓", "title": "KIIT University", "text": "Studying computer science and going deep into machine learning, data and systems." },
+    { "icon": "🔬", "title": "Research projects", "text": "Medical imaging, audio and Nepali NLP, learning by building." },
+    { "icon": "💼", "title": "Wiseyak", "text": "Applied AI in a real product environment." },
+    { "icon": "🌱", "title": "Greenalaya Nepal", "text": "Bringing tech skills to community and environmental work." },
+    { "icon": "✨", "title": "What's next", "text": "Graduate research in AI for health and low-resource languages. Let's build it together.", "next": true }
+  ],
+  "skills": ["Python", "PyTorch", "TensorFlow / Keras", "scikit-learn", "Pandas", "NumPy", "OpenCV", "Hugging Face", "Mamba / SSMs", "Librosa", "Jupyter", "SQL", "Java", "Android", "React", "Node.js", "Git", "Docker", "Linux", "Networking"]
+}
+

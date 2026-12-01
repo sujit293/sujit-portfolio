@@ -1,0 +1,27 @@
+{
+    "name":  "personal-website",
+    "private":  true,
+    "version":  "1.0.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "server":  "node server/index.js",
+                    "build":  "vite build",
+                    "start":  "vite build \u0026\u0026 node server/index.js"
+                },
+    "dependencies":  {
+                         "express":  "^4.21.2",
+                         "react":  "^18.3.1",
+                         "react-dom":  "^18.3.1"
+                     },
+    "devDependencies":  {
+                            "@vitejs/plugin-react":  "^4.3.4",
+                            "vite":  "^5.4.11"
+                        },
+    "overrides":  {
+                      "rollup":  "npm:@rollup/wasm-node@^4.24.0"
+                  },
+    "resolutions":  {
+                        "rollup":  "npm:@rollup/wasm-node@^4.24.0"
+                    }
+}

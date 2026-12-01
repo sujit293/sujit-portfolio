@@ -1,0 +1,138 @@
+/* =====================================================================
+   Immersive backgrounds (CSS / SVG only, no images)
+   ===================================================================== */
+:root {
+  --midnight: #080D24; --deep: #101B3D; --purple: #4C35A8; --blue: #2563EB; --cyan: #22D3EE;
+  --warm: #FCF8F1; --lav: #EDE9FE; --pale: #EFF6FF; --lcyan: #ECFEFF;
+  --lg1: var(--warm); --lg2: var(--lav); --lg3: var(--pale);
+  --c-dark: #0b1030; --c-light: var(--lg3);
+  --pat: #5b46c9; --spark: #7c5cf0;
+}
+:root[data-theme="dark"] { --lg1: #0f1438; --lg2: #17163f; --lg3: #101b3d; --pat: #8aa4ff; --spark: #8bd8ff; }
+
+/* ----- bands: full-bleed wrapper per section ----- */
+.band { position: relative; isolation: isolate; overflow: clip; }
+.band > section { position: relative; z-index: 2; }
+.band::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, var(--prev, transparent), rgba(76, 53, 168, .28) 45%, transparent); }
+.band-light { background: linear-gradient(180deg, var(--lg1), var(--lg2) 58%, var(--lg3)); }
+.bv-skills { --lg2: var(--lcyan); }
+:root[data-theme="dark"] .bv-skills { --lg2: #11204a; }
+.band-dark {
+  background: linear-gradient(180deg, var(--midnight), var(--deep) 55%, var(--c-dark));
+  /* dark bands keep a dark palette in both themes */
+  --ink: #f2ecff; --ink-soft: #bdb5dc; --card: rgba(30, 26, 72, .6); --line: rgba(150, 160, 255, .28);
+  --bg: #0b1030; --bg-2: rgba(255, 255, 255, .08); color: var(--ink); color-scheme: dark;
+}
+.band-dark .aim, .band-dark .contact-card, .band-dark .stop .dot { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.band-dark .aim { box-shadow: 6px 6px 0 rgba(34, 211, 238, .55); }
+.band-dark .aim:hover { box-shadow: 9px 9px 0 var(--c); }
+.band-dark .contact-card { border-color: rgba(150, 160, 255, .55); box-shadow: 10px 10px 0 rgba(34, 211, 238, .45), 0 30px 80px -30px rgba(34, 211, 238, .4); }
+
+/* ----- decorative layer container ----- */
+.bd { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.hx .bd { z-index: -2; }
+.band-light .bd { --net: var(--pat); --net-n: var(--pat); --spark-c: var(--spark); }
+.band-dark .bd, .hx .bd { --net: #7dd3fc; --net-n: #c7d2fe; --spark-c: #9ae6ff; }
+
+/* parallax: scroll depth (--py) and pointer (--mx) are set from JS */
+.ly, .par { transform: translate3d(calc(var(--mx, 0) * var(--p, .3) * 50px), calc(var(--py, 0) * var(--p, .3) * -170px), 0); will-change: transform; }
+.ly { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+
+/* blurred ambient light sources (radial gradients, no blur filter = cheap) */
+.orb { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0%, transparent 66%); opacity: var(--o, 1); animation: orbfloat 20s ease-in-out infinite alternate; will-change: transform; }
+@keyframes orbfloat { from { transform: translate3d(-4%, -3%, 0) scale(1); } to { transform: translate3d(5%, 4%, 0) scale(1.14); } }
+
+/* neural networks / computational graphs */
+.bd-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .75; }
+.bd-net line { stroke: var(--net); stroke-width: 1; opacity: .26; }
+.bd-net line.pulse { stroke-dasharray: 10 110; opacity: .9; animation: dash 6s linear infinite; }
+.bd-net circle { fill: var(--net-n); opacity: .8; animation: fire 3.2s ease-in-out infinite; }
+.bd-net.faint { opacity: .32; }
+.bd-net.graph { opacity: .55; }
+.bd-net.net-r { -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 78%); mask-image: linear-gradient(to left, #000 25%, transparent 78%); }
+@keyframes dash { to { stroke-dashoffset: -240; } }
+
+/* circuit traces */
+.bd-circuit { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .2; }
+.bd-circuit path { stroke: var(--net); fill: none; stroke-width: 1.2; }
+.bd-circuit circle { fill: var(--net); }
+.bd-circuit.faint { opacity: .14; }
+.bd-circuit.mask-l { -webkit-mask-image: linear-gradient(to right, #000 5%, transparent 55%); mask-image: linear-gradient(to right, #000 5%, transparent 55%); }
+
+/* audio waveform ribbon and sound-propagation rings (Speech AI / TTS) */
+.bd-wave { position: absolute; left: 0; width: 100%; height: 130px; }
+.bd-wave rect { fill: var(--net); opacity: .45; transform-box: fill-box; transform-origin: center; animation: eq 1.3s ease-in-out infinite alternate; }
+.bd-wave.wave-low { bottom: 6%; opacity: .55; -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent); }
+.rings { position: absolute; left: 22%; top: 58%; width: 0; height: 0; }
+.rings i { position: absolute; width: 560px; height: 560px; margin: -280px 0 0 -280px; border: 1px solid rgba(34, 211, 238, .5); border-radius: 50%; animation: ring 7s ease-out infinite; }
+.rings i:nth-child(2) { animation-delay: -2.3s; }
+.rings i:nth-child(3) { animation-delay: -4.6s; }
+@keyframes ring { from { transform: scale(.12); opacity: .8; } to { transform: scale(1); opacity: 0; } }
+
+/* moving perspective grid floor (quantization / structured digital grid) */
+.floor { position: absolute; left: -15%; right: -15%; bottom: 0; height: 48%; overflow: hidden; transform-origin: 50% 100%; transform: perspective(520px) rotateX(62deg);
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 88%); mask-image: linear-gradient(to top, #000 8%, transparent 88%); opacity: .55; }
+.floor i { position: absolute; inset: -64px 0 0 0; background-image: linear-gradient(rgba(34, 211, 238, .4) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 120, 255, .4) 1px, transparent 1px); background-size: 64px 64px; animation: floor 3.4s linear infinite; }
+@keyframes floor { to { transform: translateY(64px); } }
+
+/* ambient light beams */
+.beam { position: absolute; top: -25%; left: var(--l); width: 15%; height: 160%; transform-origin: top center; transform: rotate(var(--r, 16deg)); mix-blend-mode: screen;
+  background: linear-gradient(to bottom, rgba(34, 211, 238, .24), rgba(124, 92, 240, .09) 55%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); animation: sway 13s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(calc(var(--r) - 4deg)); opacity: .45; } to { transform: rotate(calc(var(--r) + 4deg)); opacity: 1; } }
+
+/* floating particles */
+.sparks i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; background: var(--spark-c); box-shadow: 0 0 10px var(--spark-c); opacity: 0; animation: rise var(--t) ease-in-out infinite; animation-delay: var(--d); }
+@keyframes rise { 0% { opacity: 0; transform: translateY(24px); } 30%, 70% { opacity: .85; } 100% { opacity: 0; transform: translateY(-120px); } }
+
+/* translucent 3D geometry */
+.persp { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 40%; }
+.shape { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--w); transform-style: preserve-3d; animation: tumble var(--t, 30s) linear infinite;
+  border: 1.5px solid rgba(91, 70, 201, .4); border-radius: 14px; background: linear-gradient(135deg, rgba(255, 255, 255, .6), rgba(167, 139, 250, .16)); box-shadow: 0 22px 50px -22px rgba(76, 53, 168, .45); }
+.shape.ring { border-radius: 50%; background: none; border-width: 3px; animation-name: spin3d; box-shadow: none; }
+.shape.hex { border: 0; border-radius: 0; clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); background: linear-gradient(135deg, rgba(139, 92, 246, .38), rgba(34, 211, 238, .26)); }
+:root[data-theme="dark"] .shape { border-color: rgba(138, 164, 255, .45); background: linear-gradient(135deg, rgba(138, 164, 255, .22), rgba(76, 53, 168, .12)); }
+@keyframes tumble { from { transform: rotateX(24deg) rotateY(0deg); } to { transform: rotateX(24deg) rotateY(360deg); } }
+@keyframes spin3d { from { transform: rotateX(62deg) rotateZ(0deg); } to { transform: rotateX(62deg) rotateZ(360deg); } }
+.pane { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border-radius: 40px; border: 1px solid rgba(255, 255, 255, .7);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .5), rgba(196, 181, 253, .12)); box-shadow: 0 50px 90px -40px rgba(76, 53, 168, .4); }
+.pane.par { transform: perspective(1100px) rotateX(56deg) rotateZ(-26deg) translate3d(calc(var(--mx, 0) * var(--p) * 50px), calc(var(--py, 0) * var(--p) * -120px), 0); }
+:root[data-theme="dark"] .pane { border-color: rgba(138, 164, 255, .25); background: linear-gradient(135deg, rgba(138, 164, 255, .12), rgba(76, 53, 168, .06)); box-shadow: none; }
+
+/* organic morphing shapes */
+.morph { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); background: linear-gradient(135deg, rgba(34, 211, 238, .26), rgba(124, 92, 240, .26)); animation: morph 18s ease-in-out infinite alternate; }
+.morph.b2 { animation-delay: -9s; background: linear-gradient(135deg, rgba(124, 92, 240, .24), rgba(37, 99, 235, .2)); }
+@keyframes morph { 0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: translate(-50%, -50%) rotate(0deg); } 100% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: translate(-50%, -50%) rotate(40deg); } }
+
+/* vertical light trails (experience) */
+.trail-l { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: linear-gradient(to bottom, transparent, rgba(124, 156, 255, .35) 20%, rgba(34, 211, 238, .35) 80%, transparent); }
+.trail-l::after { content: ""; position: absolute; left: -1px; width: 3px; height: 130px; border-radius: 3px; background: linear-gradient(to bottom, transparent, #22D3EE, transparent); animation: trail var(--t) linear infinite; animation-delay: var(--d); }
+@keyframes trail { from { top: -150px; } to { top: 100%; } }
+
+/* subtle himalayan ridge (contact) */
+.ridge { position: absolute; left: 0; bottom: 0; width: 100%; height: 38%; }
+
+/* footer continues the closing navy */
+.footer { margin-top: 0; background: #0b1030; }
+.footer svg path { fill: #080D24; }
+.footer p { background: #080D24; color: #aeb6e8; }
+
+@media (max-width: 640px) {
+  .hide-sm, .beam { display: none; }
+  .sparks i:nth-child(n+11) { display: none; }
+  .orb { --s: 70vw !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ly, .par, .pane.par { transform: none !important; }
+}
+
+/* illustration backdrop circle sits on the new atmosphere as soft glass */
+.about .blob { fill: rgba(255, 255, 255, .5); stroke: rgba(124, 92, 240, .28); stroke-width: 1.5; }
+:root[data-theme="dark"] .about .blob { fill: rgba(138, 164, 255, .12); stroke: rgba(138, 164, 255, .3); }
+
+/* navigation: always a dark glass pill so links stay readable over the hero and any section */
+.nav { background: rgba(10, 14, 46, .58); border-color: rgba(150, 160, 255, .3); }
+.nav nav a { color: #cfd3ff; }
+.nav nav a:hover, .nav nav a.on { color: #fff; background: rgba(255, 255, 255, .14); }
+.theme-btn { background: rgba(255, 255, 255, .14); color: #fff; }

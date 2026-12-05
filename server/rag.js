@@ -11,7 +11,7 @@ const NE = {
   "सीप": "skills toolbox", "सीपहरू": "skills", "प्रविधि": "skills tools", "भाषा": "language nepali",
   "नेपाली": "nepali language", "स्वास्थ्य": "healthcare health", "अल्ट्रासाउन्ड": "ultrasound fetal brain",
   "मधुमेह": "diabetes", "आवाज": "voice speech audio", "बोली": "speech voice", "अडियो": "audio",
-  "यात्रा": "journey", "अनुभव": "journey experience", "शिक्षा": "journey kiit university", "कलेज": "kiit university",
+  "यात्रा": "journey", "अनुभव": "experience work job", "काम गर्छ": "experience work", "शिक्षा": "education university degree", "कलेज": "education university", "अनुसन्धान": "research paper publication", "पुरस्कार": "award research", "सिभी": "cv resume", "रिज्युमे": "cv resume",
   "सम्पर्क": "contact email", "इमेल": "contact email", "ईमेल": "contact email", "भेट": "contact",
   "समुदाय": "community greenalaya", "वातावरण": "environment greenalaya", "हस्तलेखन": "handwriting",
   "अनुशंसा": "recommendation movie", "फिल्म": "movie recommendation", "मूल्य": "price prediction", "भावना": "sentiment",
@@ -43,16 +43,33 @@ export function buildChunks(p) {
   const chunks = [
     {
       id: "about", section: "about", title: "About me",
-      text: `${p.name} is an AI Engineer (Speech AI, multilingual ASR, TTS and continual learning, using PyTorch, Hugging Face and Mamba) and a student at KIIT who turns research into tools people use. Works on medical imaging, speech and audio models, and natural language processing for Nepali, a language still under-served by modern AI. Has worked with Wiseyak on applied AI and is connected to Greenalaya Nepal, where technology meets community and the environment. From Butwal, Nepal; studies at KIIT. Interests: deep learning, NLP, speech, AI for healthcare, tech for social good.`,
-      ne: `${p.name} KIIT मा अध्ययनरत विद्यार्थी र मेसिन लर्निङ अभ्यासकर्ता हुन्, बुटवल, नेपालका। चिकित्सा इमेजिङ, आवाज/अडियो मोडेल र नेपाली भाषा प्रशोधनमा काम गर्छन्। Wiseyak सँग प्रयोगात्मक एआईमा काम गरेका छन् र Greenalaya Nepal सँग जोडिएका छन्।`,
+      text: `${p.fullName} is a ${p.title}, based in ${p.location} and originally from ${p.hometown}. ${p.summary} Focus areas: ${p.focus.join(", ")}. Connected to Greenalaya Nepal, where technology meets community and the environment.`,
+      ne: `${p.name} ${p.location} मा बस्ने ${p.headline} हुन्, मूल घर ${p.hometown}। उनी स्पिच एआई, बहुभाषी ASR, नेपाली भाषा प्रशोधन र डिप लर्निङमा काम गर्छन्। KIIT University बाट B.Tech गरेका छन् र WiseYak Solutions मा काम गर्छन्।`,
     },
+    ...p.experience.map((e, i) => ({
+      id: `exp${i}`, section: "experience", title: `Experience: ${e.role}`,
+      text: `${e.role} at ${e.org}, ${e.location} (${e.type ?? "role"}), ${e.start} to ${e.end ?? "present"}. ${e.summary ?? ""} ${(e.bullets ?? []).join(" ")}`.trim(),
+      ne: e.end === null ? `${e.org} मा ${e.role} (${e.start} देखि हालसम्म), काठमाडौं।` : null,
+    })),
+    ...p.education.map((e, i) => ({
+      id: `edu${i}`, section: "experience", title: `Education: ${e.school}`,
+      text: `${e.degree} in ${e.branch} at ${e.school}, ${e.location}. Graduated ${e.graduated}${e.gpa ? ` with a CGPA of ${e.gpa}` : ""}. University education study degree college.`,
+      ne: `${e.school} बाट ${e.degree}, ${e.branch}${e.gpa ? ` (CGPA ${e.gpa})` : ""}।`,
+    })),
+    ...p.publications.map((x, i) => ({
+      id: `pub${i}`, section: "research", title: `Research: ${x.title}`,
+      text: `Research paper "${x.title}" (${x.venue}, ${x.domain}).${x.award ? ` ${x.award}.` : ""}${x.note ? ` ${x.note}` : ""}${x.authors ? ` Authors: ${x.authors}.` : ""}${x.doi ? ` DOI ${x.doi}.` : ""} Publication paper award research.`,
+      ne: null,
+    })),
+    { id: "research", section: "research", title: "Research interests and achievements", text: `Research interests: ${p.researchInterests.join(", ")}. Achievements: ${p.achievements.join(" ")}`, ne: null },
+    { id: "cv", section: "contact", title: "CV", text: "The CV (resume) can be viewed or downloaded as a PDF using the View CV and Download CV buttons at the top of the page and in the contact section.", ne: "CV (रिज्युमे) पृष्ठको माथि र सम्पर्क खण्डमा रहेको View CV र Download CV बटनबाट हेर्न वा PDF डाउनलोड गर्न सकिन्छ।" },
     ...p.aims.map((a, i) => ({ id: `aim${i}`, section: "aims", title: `Aim: ${a.title}`, text: `${a.title}. ${a.text}`, ne: null })),
     ...p.projects.map((x) => ({
       id: `proj${x.id}`, section: "work", title: `Project: ${x.title}`,
-      text: `${x.title} (${x.tag}, category ${x.cat}). ${x.text} Built with ${x.stack.join(", ")}.`, ne: null,
+      text: `${x.title} (${x.tag}, category ${x.cat}). ${x.text}${x.paper ? ` Research title: ${x.paper}.` : ""}${x.bullets?.length ? ` Work includes: ${x.bullets.join(" ")}` : ""} Built with ${x.stack.join(", ")}.`, ne: null,
     })),
     ...p.journey.map((j, i) => ({ id: `j${i}`, section: "journey", title: `Journey: ${j.title}`, text: `${j.title}. ${j.text}`, ne: null })),
-    { id: "skills", section: "skills", title: "Skills", text: `Skills and tools: ${p.skills.join(", ")}.`, ne: `सीप र उपकरणहरू: ${p.skills.join(", ")}।` },
+    ...(() => { const all = p.skillGroups.flatMap((g) => g.items); return [{ id: "skills", section: "skills", title: "Skills", text: `Skills and tools: ${p.skillGroups.map((g) => `${g.group}: ${g.items.join(", ")}`).join(". ")}.`, ne: `सीप र उपकरणहरू: ${all.join(", ")}।` }]; })(),
     {
       id: "contact", section: "contact", title: "Contact",
       text: `Contact: email ${p.email}, GitHub ${p.github}, LinkedIn ${p.linkedin}. There is also a message form at the bottom of the page.`,

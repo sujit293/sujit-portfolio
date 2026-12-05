@@ -2,53 +2,79 @@
 
 A futuristic, illustrated personal portfolio for **Sujit Pangeni** (Butwal, Nepal), an AI Engineer working on Speech AI, multilingual ASR, TTS, continual learning and Mamba / state-space models. It has a RAG chatbot that answers questions about him in English or Nepali, by typing or by voice.
 
+## Design
+
+An editorial look rather than a template: warm paper and ink colours, one vermilion accent, a large serif display face (Instrument Serif) set against Inter Tight and JetBrains Mono, a 12-column guide grid, numbered sections and asymmetric layouts. Light and dark themes are both supported, and Aims and Contact stay dark in either theme.
+
 ## Features
 
-- **Banner-style hero**: dark indigo background, "AI Engineer" headline, skill chips, Himalaya and temple skyline, animated waveform, portrait, laptop and brain artwork.
-- **Sections**: Hero, About, Aims, Work (9 projects), Journey (6 steps), Skills and Contact. Each has its own immersive background.
-- **Immersive backgrounds**: built only from CSS gradients and inline SVG, with no external images. They include glowing orbs, neural networks, circuit patterns, waveforms, a perspective grid floor, light beams, particles, 3D tumbling shapes and a mountain ridge.
-- **Alternating light and dark bands** with parallax on scroll and pointer movement. Parallax and animations are switched off for `prefers-reduced-motion`.
-- **Light and dark theme** toggle. It is remembered in `localStorage`, and `?theme=light|dark` forces one.
-- **RAG chatbot** (bottom-right):
-  - Answers from the portfolio content only, in English or Nepali (Devanagari).
-  - Voice input in Nepali or English (`ne-NP` / `en-US`) and spoken answers, using the browser's Web Speech API.
-  - Works with no API key (retrieval-only answers). Setting an Anthropic key adds generated answers.
-- **Contact form** that validates input, rate-limits requests and stores messages locally, plus email, GitHub and LinkedIn links.
-- **Responsive** layout, checked at desktop and 500px mobile widths.
+- **Hero**: oversized name with a masked word reveal, a parallax portrait, a live Nepal time stamp, a quiet waveform strip and a marquee of focus areas and tools.
+- **Sections**: About (words darken as you scroll), Aims, Work (filterable, expandable project index), Journey (a timeline line that draws as you scroll), Skills and Contact.
+- **Motion**: Framer Motion for the entrance curtain, scroll reveals, parallax, layout transitions and the mobile menu. CSS smooth scrolling. All of it respects `prefers-reduced-motion`.
+- **RAG chatbot** (bottom-right): answers about the portfolio in English or Nepali, types or speaks (Web Speech API, `ne-NP` / `en-US`), can read answers aloud, and links to the section it drew from. Works without an API key; an Anthropic key adds generated answers.
+- **Contact form** with validation and rate limiting. Messages are saved to `server/messages.json`.
+- **Accessibility and SEO**: semantic landmarks, skip link, focus styles, keyboard-usable menu and chat, meta and Open Graph tags, JSON-LD `Person` data.
+- **Responsive** from 360px up, with no horizontal overflow.
 
 ## Tech stack
 
 | Layer | Tools |
 | --- | --- |
-| Frontend | React 18, Vite 5, plain CSS |
-| Backend | Express 4 server (ES modules) |
+| Frontend | React 18, TypeScript, Vite 5, Tailwind CSS 3, Framer Motion, Lucide icons |
+| CV | pdf-lib (generation), pdf.js (in-page viewer) |
+| Backend | Express 4 (ES modules) |
 | Runtime | Bun 1.3.x (Node is not required) |
 | RAG | BM25 retrieval over profile chunks, Nepali stemming and keyword mapping |
-| Voice | Web Speech API (SpeechRecognition and speechSynthesis) |
+| Voice | Web Speech API |
 
 ## Project structure
 
 ```
 Website/
-├── index.html              Vite entry (Google Fonts: Caveat, Fraunces, Inter)
-├── vite.config.js          React plugin, proxies /api to localhost:3001
-├── package.json
-├── public/
-│   ├── photo.jpg           About-section portrait (square crop)
-│   └── hero-person.jpg     Hero portrait
-├── server/
-│   ├── index.js            Express app and API routes, serves dist/
-│   ├── rag.js              Chunking, BM25 retrieval, extractive answers, optional Claude generation
-│   ├── profile.json        All site content (the single source of truth)
-│   └── messages.json       Created at runtime: saved contact messages
-└── src/
-    ├── main.jsx            Entry (imports index.css and backgrounds.css)
-    ├── App.jsx             Page layout and section bands
-    ├── index.css           Base, hero, chat and form styles
-    ├── backgrounds.css     Section backgrounds, bands, nav and footer styles
-    ├── hooks/              useTheme, useProfile, useReveal, useParallax
-    └── components/         Nav, Hero, About, Aims, Work, CardArt, Journey, Skills, Contact, Chatbot, Backdrop
+|-- index.html            Meta tags, JSON-LD, fonts, pre-paint theme script
+|-- vite.config.ts        React + CV plugin, proxies /api to localhost:3001
+|-- tailwind.config.js    Colour tokens, fonts
+|-- public/
+|   |-- portrait.jpg, photo.jpg
+|   |-- _headers          Cloudflare Pages cache rules (CV always revalidated)
+|   `-- Sujit_Pangeni_CV.pdf   GENERATED on every build (git-ignored)
+|-- scripts/
+|   |-- cv-plugin.ts      Vite plugin: regenerates the PDF on build and when profile.ts is saved
+|   `-- build-cv.ts       `bun run cv`: regenerate the PDF by hand
+|-- server/
+|   |-- index.js          Express app and API routes, serves dist/
+|   `-- rag.js            Chunking, BM25 retrieval, optional Claude generation
+|-- src/
+|   |-- data/
+|   |   |-- profile.ts    SINGLE SOURCE OF TRUTH for site, chatbot and CV
+|   |   |-- types.ts, format.ts
+|   |   `-- cv-meta.json  Content hash + "last updated" date (maintained automatically)
+|   |-- cv/
+|   |   |-- pdf.ts        PDF renderer (pdf-lib, pure JS, Workers-safe)
+|   |   |-- generate.ts   Build-time writer: hash, timestamp, file output
+|   |   `-- cv.ts         Browser helpers: version stamp, download
+|   |-- hooks/            useTheme
+|   `-- components/       Nav, Intro, Hero, About, Experience, Work, Research, Aims, Journey, Skills, Contact, Chatbot, CvViewer, ui
+`-- legacy-v1/            The previous illustrated design (not built; safe to delete)
 ```
+
+## CV system
+
+`src/data/profile.ts` holds everything: summary, experience, education, publications, projects, skill groups, achievements, certifications and links. The website sections, the chatbot's knowledge and the CV are all generated from it, so there is nothing else to edit.
+
+- **View CV** (nav, hero, contact) opens a full-screen A4 viewer with page navigation, zoom (buttons, `+` / `-` keys) and a Download button. It renders the real PDF, so what you see is what downloads.
+- **Download CV** saves `Sujit_Pangeni_CV.pdf` straight from the site (no redirect).
+- **The PDF** is a single-column, text-based, ATS-friendly document with clickable email, GitHub and LinkedIn links and a footer showing page number and last-updated date.
+- **Automatic updates**: the PDF is regenerated at the start of every `bun run build`, and while `bun run dev` is running it is regenerated each time you save `profile.ts`. `cv-meta.json` stores a hash of the CV content; when the content changes, the "last updated" date moves to today.
+
+Adding a publication, changing the job title, adding a project or adding a skill group item all work the same way: edit `profile.ts`, rebuild, done.
+
+### Cloudflare
+
+- `bun run build` produces a static `dist/` (including the PDF) that Cloudflare Pages can serve as is. Set the build command to `bun run build` and the output directory to `dist`.
+- `public/_headers` makes the CV revalidate on every request. Each Pages deploy replaces the file and purges its cache, so visitors get the latest CV after a deploy with no manual invalidation.
+- The PDF renderer uses only `pdf-lib` (pure JavaScript), so it would also run inside a Worker if you later want on-demand generation, but a build-time PDF is simpler and faster to serve, so no R2 bucket or extra infrastructure is used.
+- The chatbot and contact form need the Express API (`server/`). Cloudflare Pages serves only static files, so those two features need either a separate Node/Bun host or a port to a Worker.
 
 ## Running the project
 
@@ -64,6 +90,8 @@ bun install
 **Production-style (one server):**
 
 ```powershell
+bun run check             # optional: TypeScript type check
+bun run cv                # optional: regenerate the CV PDF by hand (build does this too)
 bun run build
 bun server/index.js        # open http://localhost:3001
 ```
@@ -71,11 +99,11 @@ bun server/index.js        # open http://localhost:3001
 **Development (hot reload, two terminals):**
 
 ```powershell
-bun server/index.js        # terminal 1: API on :3001
+bun server/index.js        # terminal 1: API on :3001 (needs Bun: it reads src/data/profile.ts directly)
 bun run dev                # terminal 2: Vite dev server (proxies /api)
 ```
 
-If port 3001 is already in use, stop the old server first. Restart the server after editing `server/profile.json`.
+If port 3001 is already in use, stop the old server first. Restart the server after editing `src/data/profile.ts` (the website and CV pick it up on rebuild).
 
 ### Windows note
 
@@ -83,15 +111,15 @@ Windows Application Control can block Rollup's native binary. `package.json` the
 
 ## Editing content
 
-Everything shown on the site and used by the chatbot comes from [server/profile.json](server/profile.json): name, location, headline, focus areas, tools, email, GitHub, LinkedIn, aims, projects, journey and skills. Edit it, then restart the server. The chatbot picks up the changes automatically.
+Edit [src/data/profile.ts](src/data/profile.ts). Things that are intentionally blank because they are not verified yet: the portfolio URL (`website`), and the paper's authors, year, DOI and link (`publications`). Fill them in and they appear on the site and the CV automatically.
 
-Current public contact details:
+Contact details currently in use:
 
 - Email: pSujit2022@gmail.com
 - GitHub: https://github.com/sujit293
 - LinkedIn: https://www.linkedin.com/in/sujit-pangeni-a662a724a/
 
-To change the portrait, replace `public/photo.jpg` (square, about 800×800 works well) and rebuild.
+To change the portrait, replace `public/portrait.jpg` (4:5, about 960×1200) and rebuild.
 
 ## API
 
@@ -126,5 +154,4 @@ Voice features need a browser with Web Speech support (Chrome or Edge work best)
 
 - Add a Research section (for example the "Mamba Meets U-Net" paper and research interests).
 - Send contact-form messages by email.
-- Use a higher-resolution hero photo.
 - Deploy the site.

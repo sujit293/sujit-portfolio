@@ -3,9 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildChunks, retrieve, extractiveAnswer, generate } from "./rag.js";
+// Single source of truth shared with the website and the CV. Bun runs TypeScript directly.
+import { profile } from "../src/data/profile.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const profile = JSON.parse(fs.readFileSync(path.join(here, "profile.json"), "utf8"));
 const messagesFile = path.join(here, "messages.json");
 const dist = path.join(here, "..", "dist");
 
@@ -64,7 +65,9 @@ app.post("/api/chat", async (req, res) => {
 });
 
 if (fs.existsSync(dist)) {
-  app.use(express.static(dist));
+  app.use(express.static(dist, {
+    setHeaders(res, file) { if (file.endsWith(".pdf")) res.setHeader("Cache-Control", "public, max-age=0, must-revalidate"); },
+  }));
   app.get("*", (_req, res) => res.sendFile(path.join(dist, "index.html")));
 }
 

@@ -3,14 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Your Name · AI for Good</title>
-    <meta name="description" content="Personal website: machine learning, healthcare AI, Nepali language technology and community work." />
+    <title>Sujit Pangeni · AI Engineer, Speech AI</title>
+    <meta name="description" content="Sujit Pangeni is an AI engineer from Butwal, Nepal, working on speech AI, multilingual ASR, TTS and continual learning." />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sujit Pangeni · AI Engineer" />
+    <meta property="og:description" content="Speech AI, multilingual ASR, TTS and continual learning. Based in Butwal, Nepal." />
+    <meta property="og:image" content="/portrait.jpg" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121210'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%23ff6a3d'%3ESP%3C/text%3E%3C/svg%3E" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Sujit Pangeni","jobTitle":"AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Butwal","addressCountry":"NP"},"email":"mailto:pSujit2022@gmail.com","sameAs":["https://github.com/sujit293","https://www.linkedin.com/in/sujit-pangeni-a662a724a/"]}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // set the theme before first paint to avoid a flash
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("theme");
+          var t = q === "light" || q === "dark" ? q : localStorage.getItem("theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) { document.documentElement.dataset.theme = "light"; }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

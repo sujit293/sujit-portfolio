@@ -15,6 +15,18 @@ export interface Project {
   paper?: string;
   /** Technical work or focus areas, one per line. */
   bullets?: string[];
+  /** Set for work done for a company rather than a personal or academic project. Shows a "Company project" label. */
+  company?: boolean;
+  /** Fuller description, one paragraph per entry. Shown when the project is expanded. */
+  description?: string[];
+  /** All category labels, when one tag is not enough. */
+  categories?: string[];
+  /** Technical architecture as label / value pairs. */
+  architecture?: { label: string; value: string }[];
+  /** What this project is for, in the owner's words. */
+  impact?: string;
+  /** Which illustration to show when expanded. */
+  art?: "voice-collection";
 }
 
 export interface Experience {

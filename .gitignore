@@ -3,3 +3,5 @@ dist
 server/messages.json
 # generated from src/data/profile.ts on every build
 public/Sujit_Pangeni_CV.pdf
+.dev.vars
+.wrangler

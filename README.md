@@ -155,3 +155,19 @@ Voice features need a browser with Web Speech support (Chrome or Edge work best)
 - Add a Research section (for example the "Mamba Meets U-Net" paper and research interests).
 - Send contact-form messages by email.
 - Deploy the site.
+
+
+## Voice questions (speech to text in "Ask me")
+
+The chat accepts typed or spoken questions in English, Hindi and Nepali. The mic records up to 30 s and sends the clip to the Worker (`worker/`), which calls Groq Whisper Large V3 Turbo with a secret key the browser never sees. The transcript is then asked as a normal question. Audio is not stored. If the Worker or key isn't available, the mic falls back to the browser's built-in recognizer (Chrome/Edge).
+
+Run locally (no Node needed; the shim runs the same Worker code under Bun):
+
+```powershell
+# .dev.vars  ->  GROQ_API_KEY=your_free_key
+bun run worker:dev     # speech API on :8787
+bun run dev            # website on :5173
+bun test worker        # backend tests
+```
+
+Deploying uses `wrangler`, which requires Node.js (it refuses to run under Bun). Either install Node LTS and run `npx wrangler secret put GROQ_API_KEY` then `bun run build && npx wrangler deploy`, or connect the repo to Cloudflare Workers Builds, which has Node. Set `name` in `wrangler.jsonc` to your existing Worker first. Limits live in `wrangler.jsonc` `vars`.

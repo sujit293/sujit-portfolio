@@ -1,0 +1,30 @@
+// Cloudflare Worker + static assets. Free-plan resources only (no paid bindings are declared).
+// Secrets are NOT stored here:  wrangler secret put GROQ_API_KEY   (and optionally ASR_ACCESS_CODE)
+// `name` is a placeholder; set it to your existing Worker's name before the first deploy so it updates that Worker.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sujit-portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "MAX_AUDIO_MB": "20",
+    "MAX_AUDIO_SECONDS": "300",
+    "RATE_PER_MINUTE": "5",
+    "RATE_PER_DAY": "30",
+    "MAX_CONCURRENT": "2",
+    "DAILY_AUDIO_SECONDS": "3600"
+  },
+  "env": {
+    "staging": {
+      "name": "sujit-portfolio-staging",
+      "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+      "vars": { "MAX_AUDIO_MB": "10", "MAX_AUDIO_SECONDS": "120", "RATE_PER_MINUTE": "3", "RATE_PER_DAY": "15", "MAX_CONCURRENT": "1", "DAILY_AUDIO_SECONDS": "900" }
+    }
+  }
+}
